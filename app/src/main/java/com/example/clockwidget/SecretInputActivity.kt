@@ -30,7 +30,6 @@ class SecretInputActivity : Activity() {
         input.requestFocus()
         input.setOnClickListener { showKeyboard(input) }
 
-        window.decorView.post { showKeyboard(input) }
         timeoutHandler.postDelayed(timeoutRunnable, 7000L)
 
         input.addTextChangedListener(object : TextWatcher {
@@ -51,6 +50,17 @@ class SecretInputActivity : Activity() {
                 }
             }
         })
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) return
+
+        val input = findViewById<EditText>(R.id.hidden_input)
+        input.requestFocus()
+        input.post {
+            if (input.hasWindowFocus() && input.hasFocus()) showKeyboard(input)
+        }
     }
 
     private fun showKeyboard(target: EditText) {
