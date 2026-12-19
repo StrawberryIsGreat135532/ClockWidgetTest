@@ -24,7 +24,6 @@ class SecretInputActivity : Activity() {
 
         val input = findViewById<EditText>(R.id.hidden_input)
         input.requestFocus()
-        showKeyboard(input)
 
         timeoutHandler.postDelayed(timeoutRunnable, 5000L)
 
@@ -48,11 +47,20 @@ class SecretInputActivity : Activity() {
         })
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus) return
+
+        val input = findViewById<EditText>(R.id.hidden_input)
+        input.requestFocus()
+        input.post {
+            if (input.hasWindowFocus()) showKeyboard(input)
+        }
+    }
+
     private fun showKeyboard(target: EditText) {
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        target.postDelayed({
-            imm.showSoftInput(target, InputMethodManager.SHOW_IMPLICIT)
-        }, 80)
+        imm.showSoftInput(target, InputMethodManager.SHOW_IMPLICIT)
     }
 
     private fun onCodeMatched(context: Context) {
