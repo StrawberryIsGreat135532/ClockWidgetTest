@@ -16,12 +16,13 @@
                 android:resource="@xml/clock_widget_info" />
         </receiver>
 
-        <receiver
-            android:name=".TapReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.example.clockwidget.ACTION_TAP_ZONE" />
-            </intent-filter>
-        </receiver>
+        <activity
+            android:name=".SecretInputActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:theme="@style/Theme.InvisibleCode"
+            android:windowSoftInputMode="stateAlwaysVisible|adjustNothing" />
     </application>
 </manifest>
