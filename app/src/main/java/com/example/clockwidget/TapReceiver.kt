@@ -30,7 +30,10 @@ class TapReceiver : BroadcastReceiver() {
     }
 
     private fun onSecretTriggered(context: Context) {
-        // Phase 1/2 check; wire DevicePolicyManager hide/unhide here in Phase 4
         Log.d("ClockWidget", "Secret sequence matched")
+        val intent = Intent(context, SecretInputActivity::class.java).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        context.startActivity(intent)
     }
 }
