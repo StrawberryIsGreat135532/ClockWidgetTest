@@ -1,27 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
-        android:allowBackup="false"
-        android:label="Clock Service">
+        android:allowBackup="true"
+        android:label="System Clock"
+        android:supportsRtl="true">
 
         <receiver
-            android:name=".ClockWidgetProvider"
+            android:name=".WorkClockWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.example.workclock.ACTION_TOGGLE_WORK_APPS" />
             </intent-filter>
+
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/clock_widget_info" />
-        </receiver>
-
-        <receiver
-            android:name=".TapReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="com.example.clockwidget.ACTION_TAP_ZONE" />
-            </intent-filter>
+                android:resource="@xml/work_clock_widget_info" />
         </receiver>
     </application>
 </manifest>
