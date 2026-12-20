@@ -1,4 +1,4 @@
-package com.example.workclock
+package com.example.clockwidget
 
 import android.app.admin.DeviceAdminReceiver
 
